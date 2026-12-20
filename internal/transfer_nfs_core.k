@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_nfs_core;
 import std;
 
 fn clamp_read(rem: i64, req: i64, rsize: i64) -> i64 {

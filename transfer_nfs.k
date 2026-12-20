@@ -1,6 +1,6 @@
 namespace transfer_nfs;
 import std;
-import .internal.core;
+import .internal.transfer_nfs_core;
 
 struct NfsReadResult {
     ok:         bool = false,
@@ -35,7 +35,7 @@ fn read_range(
     if offset > file_size {
         return NfsReadResult { ok: false, rc: 3, .. };
     }
-    let got = core::clamp_read(file_size - offset, count, rsize);
+    let got = transfer_nfs_core::clamp_read(file_size - offset, count, rsize);
     return NfsReadResult {
         ok:         true,
         rc:         0,
