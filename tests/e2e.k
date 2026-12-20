@@ -19,5 +19,12 @@ fn main() {
     // 03: zero-byte file read succeeds with eof
     let r0 = transfer_nfs::read_range(7, 3, 3, 0, 0, 16, 64);
     assert(r0.ok && r0.read_bytes == 0 && r0.eof);
+    // diagnostic coverage
+    assert(transfer_nfs::nfs_diagnostic(0) == "ok");
+    assert(transfer_nfs::nfs_diagnostic(1) == "invalid_nfs_handle_or_params");
+    assert(transfer_nfs::nfs_diagnostic(2) == "nfs4err_stale_filehandle");
+    assert(transfer_nfs::nfs_diagnostic(3) == "offset_past_eof");
+    assert(transfer_nfs::nfs_diagnostic(99) == "unknown_nfs_error");
+    assert(transfer_nfs::nfs_diagnostic(-1) == "unknown_nfs_error");
     print("E2E OK");
 }
