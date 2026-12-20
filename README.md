@@ -1,6 +1,6 @@
 # k-transfer-nfs
 
-K0508 · 网络文件系统客户端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0508 · 网络文件系统客户端 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 NFSv4 READ 范围读取控制：检验文件句柄与代际防过期（NFS4ERR_STALE）、rsize 分块上限与 EOF 截断。
 
@@ -11,7 +11,7 @@ NFSv4 READ 范围读取控制：检验文件句柄与代际防过期（NFS4ERR_S
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_nfs;`：
 
 ```sh
-k add kense-labs/k-transfer-nfs --version "^0.1.0"
+k add kense-labs/k-transfer-nfs --version "^0.1.1"
 k lock
 k audit
 ```
