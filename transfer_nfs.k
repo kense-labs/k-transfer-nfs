@@ -9,7 +9,7 @@ struct NfsReadResult {
     eof:        bool = false,
 }
 
-fn nfs_diagnostic(rc: i64) -> const u8[:] {
+inline fn nfs_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_nfs_handle_or_params"; }
     if rc == 2 { return "nfs4err_stale_filehandle"; }
@@ -17,7 +17,7 @@ fn nfs_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_nfs_error";
 }
 
-fn read_range(
+inline fn read_range(
     fh_id:     i64,
     fh_gen:    i64,
     live_gen:  i64,
